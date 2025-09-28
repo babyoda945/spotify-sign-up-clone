@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="year.css">
+    <title>type password</title>
+</head>
+<body>
+  <div class="back">
+  <p class="title">Create account</p>
+  <button onclick="goBack()">
+    <img src="https://cdn-icons-png.flaticon.com/128/507/507257.png" alt="Back">
+  </button>
+</div>
+<label>Date of Birth</label><br>
+
+<select id="day">
+  <option value="">Day</option>
+  <!-- Days 1–31 -->
+  <script>
+    for (let i = 1; i <= 31; i++) {
+      document.write(`<option value="${i}">${i}</option>`);
+    }
+  </script>
+</select>
+
+<select id="month">
+  <option value="">Month</option>
+  <option value="1">January</option>
+  <option value="2">February</option>
+  <option value="3">March</option>
+  <option value="4">April</option>
+  <option value="5">May</option>
+  <option value="6">June</option>
+  <option value="7">July</option>
+  <option value="8">August</option>
+  <option value="9">September</option>
+  <option value="10">October</option>
+  <option value="11">November</option>
+  <option value="12">December</option>
+</select>
+
+<select id="year">
+  <option value="">Year</option>
+  <!-- Years 1900–2025 -->
+  <script>
+    for (let y = 2025; y >= 1900; y--) {
+      document.write(`<option value="${y}">${y}</option>`);
+    }
+  </script>
+</select>
+
+<div class="botty">
+  <button type="submit" onclick="submitpassword()">Next</button>
+</div>
+
+
+
+<div id="loading" style="display: none;">
+  <div class="spinner"></div>
+</div>
+
+<script>
+  function goBack() {
+    window.history.back();
+  }
+
+  function submitpassword() {
+    const day = document.getElementById("day").value;
+    const month = document.getElementById("month").value;
+    const year = document.getElementById("year").value;
+    const loadingDiv = document.getElementById("loading");
+
+    if (day && month && year) {
+      loadingDiv.style.display = "block"; // Show spinner
+
+      setTimeout(() => {
+        window.location.href = "gender.html"; // Redirect after 1 second
+      }, 1000);
+    } else {
+      alert("Please select your full date of birth.");
+    }
+  }
+</script>
+
+
+</body>
+</html>

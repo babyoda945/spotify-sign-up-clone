@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="styleo.css">
+    <title>Document</title>
+</head>
+<body>
+       <div class="back">
+    <button onclick="goBack()"><img src="https://cdn-icons-png.flaticon.com/128/507/507257.png" alt=""></button>
+</div>
+
+
+      <div class="upperlogo">
+        <img src="https://cdn-icons-png.flaticon.com/128/5968/5968959.png" alt="spotify">
+        <h2>Log in to spotify</h2>
+
+    </div>
+    <div class="buttons">
+  <button onclick="goToPage('email.html')"><img src="https://cdn-icons-png.flaticon.com/128/2099/2099100.png">Continue with email<alt=""></button>
+</div>
+<div class="buttonx">
+  <button onclick="goToPage('Google.html')"><img src="https://cdn-icons-png.flaticon.com/128/281/281764.png">Continue with Google<alt=""></button>
+</div>
+<div class="buttonz">
+  <button onclick="goToPage('facebook.html')"><img src="https://cdn-icons-png.flaticon.com/128/145/145802.png">Continue with Facebook<alt=""></button>
+</div>
+
+<div class="lowerlogo">
+<p>Don't have an account?</p>
+<a href="signup.html">Sign in</a>
+</div>
+
+
+<script>
+  function goToPage(page) {
+    window.location.href = page;
+  }
+
+  function goBack() {
+    window.history.back();
+  }
+</script>
+    
+    
+</body>
+</html>

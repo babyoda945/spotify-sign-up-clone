@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="email.css">
+    <title>email sign in</title>
+</head>
+<body>
+  <div class="back">
+  <p class="title">Create account</p>
+  <button onclick="goBack()">
+    <img src="https://cdn-icons-png.flaticon.com/128/507/507257.png" alt="Back">
+  </button>
+</div>
+<h1>what's your email </h1>
+<h2>account</h2>
+<input type="email" id="email" placeholder="you@example.com" required>
+
+<div class="botty">
+  <button type="submit" onclick="submitEmail()">Next</button>
+</div>
+
+<div id="loading" style="display: none;">
+  <div class="spinner"></div>
+</div>
+
+<script>
+  function goBack() {
+    window.history.back();
+  }
+
+  function submitEmail() {
+    const email = document.getElementById("email").value;
+    const loadingDiv = document.getElementById("loading");
+
+    if (email) {
+      loadingDiv.style.display = "block"; // Show spinner and message
+
+      setTimeout(() => {
+        window.location.href = "main.html"; // Replace with your actual page
+      }, 1000);
+    } else {
+      alert("Please enter a valid email address.");
+    }
+  }
+</script>
+
+</body>
+</html>

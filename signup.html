@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <title>sign up-spotify</title>
+</head>
+<body>
+    <div class="back">
+    <button onclick="goBack()"><img src="https://cdn-icons-png.flaticon.com/128/507/507257.png" alt=""></button>
+</div>
+
+
+      <div class="upperlogo">
+        <img src="https://cdn-icons-png.flaticon.com/128/5968/5968959.png" alt="spotify">
+        <h2>Sign up to start</h2>
+        <h1>listening</h1>
+    </div>
+    <div class="buttons">
+  <button onclick="goToPage('email.html')"><img src="https://cdn-icons-png.flaticon.com/128/2099/2099100.png">Continue with email<alt=""></button>
+</div>
+<div class="buttonx">
+  <button onclick="startGoogleSignIn()"><img src="https://cdn-icons-png.flaticon.com/128/281/281764.png">Continue with Google<alt=""></button>
+</div>
+
+<div class="lowerlogo">
+<p>Already have an account?</p>
+<a href="login.html">Log in</a>
+</div>
+
+
+<script>
+  function goToPage(page) {
+    window.location.href = page;
+  }
+
+  function goBack() {
+    window.history.back();
+  }
+  
+  function startGoogleSignIn() {
+    google.accounts.id.initialize({
+      client_id: "YOUR_GOOGLE_CLIENT_ID",
+      callback: handleCredentialResponse
+    });
+
+    google.accounts.id.prompt(); // This shows the account chooser popup
+  }
+
+  function handleCredentialResponse(response) {
+    console.log("Google ID token:", response.credential);
+    // Send this token to your backend for verification
+  }
+
+
+
+</script>
+
+ 
+</body>
+</html>
